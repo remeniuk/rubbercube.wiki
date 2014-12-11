@@ -103,7 +103,7 @@ There're three types of measure:
 ```javascript
 {
     "type": "derived",
-    "alias": {{alias}}?, // required if "type": "reference"
+    "alias": {{alias}}?,
     "operation": "div",
     "dim1": Measure,
     "dim2": Measure
