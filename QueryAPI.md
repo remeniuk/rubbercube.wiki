@@ -86,12 +86,27 @@ means:
 ```
 
 ### Measure
+There're three types of measure:
 ```javascript
 {
-    "type": "reference" | "dimension" | "derived",
+    "type": "reference",
+    "alias": {{alias}}
+}
+```
+```javascript
+{
+    "type": "dimension",
+    "alias": {{alias}}?,
+    "operation": "countdistinct" | "count" | "sum" | "avg" | "max" | "min" | "categories"
+}
+```
+```javascript
+{
+    "type": "derived",
     "alias": {{alias}}?, // required if "type": "reference"
-    "operation": "countdistinct" | "count" | "sum" | "avg" | "max" | "min" | "categories" | "div", // required only for "type": "dimension" and "derived"; "div" is for "type": "derived", the rest are for "type": "dimension"
-    "dim1": Measure, "dim2": Measure  // required only for "operation": "div"
+    "operation": "div",
+    "dim1": Measure,
+    "dim2": Measure
 }
 ```
 
