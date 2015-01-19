@@ -28,6 +28,8 @@ means:
 * "queries" field is a JSON array of objects of class Query, and makes sense only if "type" field has "leftJoin" value (according to comment),
 * "alias" is an optional alias string, and "interval" is some number value and is required.
 
+**NB:** There's currently one implementation detail: if ES collection behind the DP has document field names in `camelCase`, so must be named fields in queries, but in DP response these field names are reformatted to `snake_case`. So if your collection has fields named `someValue`, you should use this name in queries as is, but you will get it as `some_value` in responses.
+
 ## Classes description
 
 ### SliceAndDice Query
@@ -54,7 +56,9 @@ means:
 {
     "type": "leftJoin",
     "queries": [Query, ...],
-    "by": [Dimension, ...],
+    "by": [
+        {"dimensions": [Dimension, ...]}, ...
+    ],
     "measures": [Measure, ...]
 }
 ```
@@ -97,6 +101,7 @@ There're three types of measure:
 {
     "type": "dimension",
     "alias": {{alias}}?,
+    "dimension": Dimension,
     "operation": "countdistinct" | "count" | "sum" | "avg" | "max" | "min" | "categories"
 }
 ```
