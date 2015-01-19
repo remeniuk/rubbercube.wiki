@@ -75,7 +75,7 @@ means:
 ```javascript
 {
     "field": {{fieldName}},
-    "cubeId": {{cubeId}}?,
+    "cubeId": {{cubeId}}?, // required if used in "by" clause in "leftJoin" queries
     "alias": {{alias}}?
 }
 ```
