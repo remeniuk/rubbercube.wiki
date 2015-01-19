@@ -59,7 +59,7 @@ means:
     "by": [
         {"dimensions": [Dimension, ...]}, ...
     ],
-    "measures": [Measure, ...]
+    "measures": [Measure, ...] // only "type": "derived" measures are allowed here
 }
 ```
 
